@@ -1,7 +1,8 @@
-:root{--ink:#17231f;--muted:#687771;--line:#e6ece8;--paper:#fbfcfa;--green:#176b50;--green-dark:#10533e;--mint:#e9f4ee;--lime:#c8f169;--white:#fff}
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap");
+:root{--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--paper:#f8fafc;--green:#2563eb;--green-dark:#1d4ed8;--mint:#eff6ff;--lime:#38bdf8;--white:#fff;--font-heading:"Outfit",sans-serif;--font-body:"Inter",sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 button,input{font:inherit}
 .site-header{height:76px;border-bottom:1px solid rgba(23,35,31,.07);background:rgba(251,252,250,.92);position:relative;z-index:5}
@@ -77,3 +78,24 @@ button,input{font:inherit}
 @media(max-width:850px){.hero{grid-template-columns:1fr 0.85fr;gap:15px;min-height:470px}.hero h1{font-size:65px}.hero-art{transform:scale(.85);margin-left:-20px}.category-grid,.tool-grid,.listing-grid{grid-template-columns:repeat(2,1fr)}.trust-strip{gap:35px}.about-band{grid-template-columns:auto 1fr}.about-link{grid-column:2}}
 @media(max-width:620px){.site-header{height:66px}.header-inner{padding:0 18px}.brand{font-size:16px}.brand-mark{width:31px;height:31px}.main-nav{display:none}.header-cta{padding:9px 11px;font-size:10px}.hero{display:block;min-height:auto;padding:63px 22px 38px}.hero h1{font-size:65px;letter-spacing:-4px}.hero-copy{font-size:14px}.hero-art{height:285px;margin:5px 0 0;transform:scale(.82);transform-origin:center top}.art-card-small{right:-4px;bottom:15px}.chip-top{right:0;top:10px}.chip-bottom{left:0;bottom:10px}.trust-strip{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px;padding:20px}.trust-strip div:last-child{grid-column:1/-1}.page-content{padding:0 19px}.category-section{padding:60px 0 35px}.section-heading h2,.about-band h2{font-size:25px}.section-heading p{font-size:11px}.category-grid,.tool-grid,.listing-grid{grid-template-columns:1fr}.category-card{padding:15px}.tool-finder{padding:35px 0 55px}.tool-card{min-height:160px}.about-band{grid-template-columns:1fr;padding:23px;gap:13px;margin-bottom:50px}.about-mark{width:42px;height:42px}.about-band h2{font-size:23px}.about-link{grid-column:auto;margin-top:8px}.footer-inner{grid-template-columns:1fr}.footer-links{flex-wrap:wrap;gap:13px}.footer-inner small{grid-column:auto}.listing-page{padding-top:45px}.page-intro h1,.placeholder-panel h1{font-size:38px}.placeholder-panel{padding:40px 20px;margin-top:30px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+
+/* Orion13 main-site visual identity */
+body{font-family:var(--font-body);background:#f8fafc;color:#475569;line-height:1.65}
+h1,h2,h3,.brand{font-family:var(--font-heading);color:#0f172a;letter-spacing:-.02em}
+.site-header{background:rgba(248,250,252,.92);border-bottom:1px solid #e2e8f0}
+.brand-mark{background:#2563eb;border-radius:10px}
+.brand-accent,.footer-brand span,.main-nav a:hover,.footer-links a:hover{color:#2563eb}
+.header-cta{border-color:#cbd5e1;border-radius:10px;color:#0f172a}
+.hero{background:radial-gradient(circle at 85% 15%,rgba(37,99,235,.08),transparent 40%),radial-gradient(circle at 10% 80%,rgba(5,150,105,.06),transparent 35%),#f8fafc}
+.hero h1 span{color:#2563eb}
+.primary-button{background:#2563eb;box-shadow:0 4px 14px rgba(37,99,235,.25);border-radius:10px}
+.primary-button:hover{background:#1d4ed8}
+.secondary-button{border-color:#cbd5e1;border-radius:10px;color:#0f172a}
+.eyebrow{color:#1d4ed8}
+.category-card,.tool-card,.art-card{border-color:#e2e8f0;border-radius:12px;box-shadow:0 1px 2px rgba(15,23,42,.04)}
+.category-icon,.art-icon,.mini-check,.tool-symbol{background:#eff6ff;color:#2563eb}
+.trust-strip{border-color:#e2e8f0}
+.about-band{background:#eff6ff;border-color:#dbeafe;border-radius:16px}
+.about-mark{color:#2563eb}
+.site-footer{background:#0f172a}
+.footer-brand span{color:#93c5fd}
