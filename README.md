@@ -93,3 +93,8 @@ A tool is ready only when its workflow works on mobile and desktop; validation a
 
 ## First action
 Complete Process 0 and Process 1: establish the project and inspect the current Orion13 website. Do not change production until the audit and deployment plan are reviewed.
+
+
+## Publishing
+
+The application is configured for a static GitHub Pages deployment at `https://michaellubega.github.io/orion13tools/`. The deployment workflow runs the production dependency audit, lint, TypeScript checks and static production build before publishing the `out/` directory.
