@@ -4,7 +4,7 @@ import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://orion13.us"),
+  metadataBase: new URL("https://michaellubega.github.io"),
   title: {
     default: "Orion13 Tools — Free tools. Instant answers.",
     template: "%s | Orion13 Tools",
@@ -17,7 +17,7 @@ export const metadata: Metadata = {
     siteName: "Orion13 Tools",
     title: "Orion13 Tools — Free tools. Instant answers.",
     description: "A growing collection of fast, free online utilities.",
-    url: "https://orion13.us/tools",
+    url: "https://michaellubega.github.io/orion13tools/",
   },
 };
 
