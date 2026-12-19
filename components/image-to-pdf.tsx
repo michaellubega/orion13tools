@@ -12,6 +12,34 @@ function formatBytes(bytes: number) {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+async function normalizeImage(file: File) {
+  const bitmap = await createImageBitmap(file);
+  try {
+    const maxPixels = 40_000_000;
+    const maxSide = 10_000;
+    const scale = Math.min(1, Math.sqrt(maxPixels / (bitmap.width * bitmap.height)), maxSide / Math.max(bitmap.width, bitmap.height));
+    const width = Math.max(1, Math.round(bitmap.width * scale));
+    const height = Math.max(1, Math.round(bitmap.height * scale));
+    const canvas = document.createElement("canvas");
+    canvas.width = width;
+    canvas.height = height;
+    const context = canvas.getContext("2d");
+    if (!context) throw new Error("Your browser could not prepare this image. Try another browser.");
+    const isPng = file.type === "image/png" || file.name.toLowerCase().endsWith(".png");
+    if (!isPng) {
+      context.fillStyle = "#ffffff";
+      context.fillRect(0, 0, width, height);
+    }
+    context.drawImage(bitmap, 0, 0, width, height);
+    const output = await new Promise<Blob>((resolve, reject) => {
+      canvas.toBlob((blob) => blob ? resolve(blob) : reject(new Error("This image could not be converted by your browser.")), isPng ? "image/png" : "image/jpeg", 0.92);
+    });
+    return { bytes: new Uint8Array(await output.arrayBuffer()), isPng, width, height };
+  } finally {
+    bitmap.close();
+  }
+}
+
 export default function ImageToPdf() {
   const [images, setImages] = useState<ImageItem[]>([]);
   const [pageSize, setPageSize] = useState<PageSize>("a4");
@@ -70,9 +98,10 @@ export default function ImageToPdf() {
     try {
       const pdf = await PDFDocument.create();
       for (const item of images) {
-        const bytes = new Uint8Array(await item.file.arrayBuffer());
-        const isPng = item.file.type === "image/png" || item.file.name.toLowerCase().endsWith(".png");
-        const embedded = isPng ? await pdf.embedPng(bytes) : await pdf.embedJpg(bytes);
+        const normalized = await normalizeImage(item.file);
+        const embedded = normalized.isPng
+          ? await pdf.embedPng(normalized.bytes)
+          : await pdf.embedJpg(normalized.bytes);
         const ratio = embedded.width / embedded.height;
         let width: number;
         let height: number;
@@ -109,7 +138,7 @@ export default function ImageToPdf() {
       setDownloadUrl(URL.createObjectURL(blob));
       setPageCount(pdf.getPageCount());
     } catch (cause) {
-      setError(cause instanceof Error ? cause.message : "Could not convert these images. Try standard JPG or PNG files.");
+      setError(cause instanceof Error ? `Conversion failed: ${cause.message}` : "Conversion failed. Try standard JPG or PNG images.");
     } finally {
       setBusy(false);
     }
