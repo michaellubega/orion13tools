@@ -6,7 +6,7 @@ import { tools } from "@/lib/catalog";
 type Props = { params: Promise<{ slug: string }> };
 
 export function generateStaticParams() {
-  return tools.filter((tool) => tool.slug !== "image-compressor").map((tool) => ({ slug: tool.slug }));
+  return tools.filter((tool) => tool.slug !== "image-compressor" && tool.slug !== "merge-pdf").map((tool) => ({ slug: tool.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
