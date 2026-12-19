@@ -75,7 +75,9 @@ export default function MergePdf() {
         pages.forEach((page) => merged.addPage(page));
       }
       const bytes = await merged.save();
-      const blob = new Blob([bytes], { type: "application/pdf" });
+      const safeBuffer = new ArrayBuffer(bytes.byteLength);
+      new Uint8Array(safeBuffer).set(bytes);
+      const blob = new Blob([safeBuffer], { type: "application/pdf" });
       setDownloadUrl(URL.createObjectURL(blob));
       setPageCount(merged.getPageCount());
     } catch (cause) {
