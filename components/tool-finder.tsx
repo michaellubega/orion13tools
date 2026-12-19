@@ -41,7 +41,7 @@ export default function ToolFinder() {
             <p>{tool.description}</p>
             <div className="tool-card-bottom">
               <span>{tool.category}</span>
-              <span className="tool-status">{tool.status === "building" ? "In development" : "Coming soon"}</span>
+              <span className="tool-status">{tool.status === "live" ? "Available now" : tool.status === "building" ? "In development" : "Coming soon"}</span>
             </div>
           </Link>
         ))}
