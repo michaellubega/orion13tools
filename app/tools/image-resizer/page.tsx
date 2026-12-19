@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import Link from "next/link"; import { ImageResizer } from "@/components/utility-tools";
+export const metadata: Metadata = { title: "Free Online Image Resizer", description: "Resize JPG, PNG and WebP images to custom dimensions in your browser.", alternates: { canonical: "/tools/image-resizer" } };
+export default function Page(){return <div className="page-content tool-page"><Link className="back-link" href="/tools">← All tools</Link><header className="tool-page-heading"><span className="eyebrow">IMAGE TOOLS</span><h1>Image Resizer</h1><p>Resize an image to custom pixel dimensions and download it in JPG, PNG or WebP format.</p></header><ImageResizer /></div>}

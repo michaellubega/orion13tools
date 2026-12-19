@@ -1,0 +1,3 @@
+import type { Metadata } from "next"; import Link from "next/link"; import { PercentageCalculator } from "@/components/utility-tools";
+export const metadata: Metadata = { title: "Free Percentage Calculator", description: "Calculate percentages, percentage of a number, and percentage increase or decrease.", alternates: { canonical: "/tools/percentage-calculator" } };
+export default function Page(){return <div className="page-content tool-page"><Link className="back-link" href="/tools">← All tools</Link><header className="tool-page-heading"><span className="eyebrow">CALCULATORS</span><h1>Percentage Calculator</h1><p>Solve common percentage calculations, increases and decreases.</p></header><PercentageCalculator /></div>}
