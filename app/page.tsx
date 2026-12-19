@@ -8,7 +8,6 @@ export default function HomePage() {
       <section className="hero">
         <div className="hero-glow" aria-hidden="true" />
         <div className="hero-content">
-          <div className="hero-pill"><span className="status-dot" /> A simpler way to get things done</div>
           <h1>Small tasks.<br /><span>Sorted.</span></h1>
           <p className="hero-copy">Free online tools that make everyday work easier. No account, no fuss — just useful results.</p>
           <div className="hero-actions">
