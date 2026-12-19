@@ -14,22 +14,9 @@ export default function HomePage() {
             <Link className="primary-button" href="#tools">Find a tool <span aria-hidden="true">↗</span></Link>
             <a className="secondary-button" href="#categories">Explore categories</a>
           </div>
-          <div className="hero-proof"><span>✓</span> Free to use <i /> <span>✓</span> No sign-up <i /> <span>✓</span> Built for mobile</div>
-        </div>
-        <div className="hero-art" aria-hidden="true">
-          <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-          <div className="art-card art-card-main"><span className="art-card-label">YOUR WORKSPACE</span><div className="art-icon">✳</div><strong>Make it simple.</strong><small>Useful tools, right when you need them.</small><div className="art-progress"><span /></div></div>
-          <div className="art-card art-card-small"><span className="mini-check">✓</span><div><strong>Ready in seconds</strong><small>No account needed</small></div></div>
-          <div className="floating-chip chip-top">✧ Free forever</div>
-          <div className="floating-chip chip-bottom">↗ Fast & simple</div>
         </div>
       </section>
 
-      <section className="trust-strip" aria-label="Our principles">
-        <div><span>01</span><strong>Simple by default</strong><small>Clear tools, no clutter</small></div>
-        <div><span>02</span><strong>Privacy-minded</strong><small>Process locally where possible</small></div>
-        <div><span>03</span><strong>Works everywhere</strong><small>Phone, tablet and desktop</small></div>
-      </section>
 
       <div className="page-content">
         <section className="category-section" id="categories">
