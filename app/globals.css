@@ -1,5 +1,3 @@
-@import "tailwindcss";
-
 :root{--ink:#17231f;--muted:#687771;--line:#e6ece8;--paper:#fbfcfa;--green:#176b50;--green-dark:#10533e;--mint:#e9f4ee;--lime:#c8f169;--white:#fff}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
