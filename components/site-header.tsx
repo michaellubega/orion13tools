@@ -10,8 +10,8 @@ export default function SiteHeader() {
         </Link>
         <nav className="main-nav" aria-label="Main navigation">
           <Link href="/tools">All tools</Link>
-          <a href="/#categories">Categories</a>
-          <a href="/#about">About</a>
+          <Link href="/#categories">Categories</Link>
+          <Link href="/#about">About</Link>
         </nav>
         <Link className="header-cta" href="/tools">Explore tools <span aria-hidden="true">↗</span></Link>
       </div>
