@@ -37,9 +37,12 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
           crossOrigin="anonymous"
           strategy="afterInteractive"
         />
-        <Script id="monetag-vignette" strategy="afterInteractive">
-          {`(function(s){s.dataset.zone='12528550',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))}`
-        </Script>
+        <Script
+          id="monetag-vignette"
+          src="https://n6wxm.com/vignette.min.js"
+          data-zone="12528550"
+          strategy="afterInteractive"
+        />
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
