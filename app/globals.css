@@ -122,7 +122,7 @@ h1,h2,h3,.brand{font-family:var(--font-heading);color:#0f172a;letter-spacing:-.0
 /* Shared interactive utility tool styling */
 .utility-panel{display:grid;gap:16px}
 .utility-label,.utility-form-grid label,.utility-inline-controls label{display:grid;gap:7px;font-size:12px;font-weight:700;color:#334155}
-.utility-textarea{width:100%;resize:vertical;border:1px solid #cbd5e1;border-radius:10px;padding:13px;color:#0f172a;background:#fff;font:13px/1.65 inherit;outline:none}
+.utility-textarea{width:100%;resize:vertical;border:1px solid #cbd5e1;border-radius:10px;padding:13px;color:#0f172a;background:#fff;font-family:inherit;font-size:13px;line-height:1.65;outline:none}
 .utility-textarea:focus,.utility-panel input:focus,.utility-panel select:focus{border-color:#2563eb;box-shadow:0 0 0 3px rgba(37,99,235,.1)}
 .utility-code,.utility-output pre{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
 .utility-stats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}

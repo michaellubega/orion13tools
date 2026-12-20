@@ -103,7 +103,7 @@ export function QrCodeGenerator() {
   const [error, setError] = useState("");
   useEffect(() => {
     let active = true;
-    if (!value.trim()) { setDataUrl(""); setError(""); return; }
+    if (!value.trim()) return;
     QRCode.toDataURL(value.trim(), { width: 640, margin: 2, errorCorrectionLevel: "M", color: { dark: "#111827", light: "#FFFFFF" } })
       .then((url) => { if (active) { setDataUrl(url); setError(""); } })
       .catch(() => { if (active) { setDataUrl(""); setError("Could not create a QR code from this content."); } });
@@ -112,8 +112,8 @@ export function QrCodeGenerator() {
   return <Panel>
     <label className="utility-label" htmlFor="qr-value">Website link or text</label>
     <textarea id="qr-value" className="utility-textarea" rows={4} value={value} onChange={(e) => setValue(e.target.value)} placeholder="Enter a website link or text…" />
-    {error && <p className="tool-error" role="alert">{error}</p>}
-    {dataUrl && <div className="qr-result"><img src={dataUrl} alt="Generated QR code" /><a className="primary-button download-button" href={dataUrl} download="orion13-qr-code.png">Download QR code ↓</a></div>}
+    {value.trim() && error && <p className="tool-error" role="alert">{error}</p>}
+    {value.trim() && dataUrl && <div className="qr-result"><img src={dataUrl} alt="Generated QR code" /><a className="primary-button download-button" href={dataUrl} download="orion13-qr-code.png">Download QR code ↓</a></div>}
     <p className="privacy-note">Your QR code is generated on this device. Your text or link is not uploaded.</p>
   </Panel>;
 }
@@ -123,6 +123,7 @@ export function ImageResizer() {
   const [width, setWidth] = useState("1200");
   const [height, setHeight] = useState("1200");
   const [keepRatio, setKeepRatio] = useState(true);
+  const [aspectRatio, setAspectRatio] = useState(1);
   const [format, setFormat] = useState<"image/jpeg" | "image/png" | "image/webp">("image/jpeg");
   const [quality, setQuality] = useState(85);
   const [output, setOutput] = useState("");
@@ -134,7 +135,7 @@ export function ImageResizer() {
     if (!next) return;
     const url = URL.createObjectURL(next);
     const image = new Image();
-    image.onload = () => { setWidth(String(image.naturalWidth)); setHeight(String(image.naturalHeight)); URL.revokeObjectURL(url); };
+    image.onload = () => { setWidth(String(image.naturalWidth)); setHeight(String(image.naturalHeight)); setAspectRatio(image.naturalWidth / image.naturalHeight); URL.revokeObjectURL(url); };
     image.onerror = () => { URL.revokeObjectURL(url); setError("This image could not be opened."); };
     image.src = url;
   }
@@ -155,7 +156,7 @@ export function ImageResizer() {
   }
   return <Panel>
     <label className="utility-label" htmlFor="resize-file">Choose an image</label><input id="resize-file" className="utility-file-input" type="file" accept="image/*" onChange={(e) => selectFile(e.target.files?.[0] || null)} />
-    {file && <><p className="utility-hint">{file.name}</p><div className="utility-form-grid"><label>Width (px)<input inputMode="numeric" value={width} onChange={(e) => { setWidth(e.target.value); setOutput(""); }} /></label><label>Height (px)<input inputMode="numeric" value={height} onChange={(e) => { setHeight(e.target.value); setOutput(""); }} /></label></div>
+    {file && <><p className="utility-hint">{file.name}</p><div className="utility-form-grid"><label>Width (px)<input inputMode="numeric" value={width} onChange={(e) => { const next = e.target.value; setWidth(next); if (keepRatio && Number(next) > 0) setHeight(String(Math.max(1, Math.round(Number(next) / aspectRatio)))); setOutput(""); }} /></label><label>Height (px)<input inputMode="numeric" value={height} onChange={(e) => { const next = e.target.value; setHeight(next); if (keepRatio && Number(next) > 0) setWidth(String(Math.max(1, Math.round(Number(next) * aspectRatio)))); setOutput(""); }} /></label></div>
     <label className="utility-check"><input type="checkbox" checked={keepRatio} onChange={(e) => setKeepRatio(e.target.checked)} /> Keep aspect ratio</label>
     <div className="utility-inline-controls"><label>Output format<select value={format} onChange={(e) => setFormat(e.target.value as typeof format)}><option value="image/jpeg">JPG</option><option value="image/png">PNG</option><option value="image/webp">WebP</option></select></label>{format !== "image/png" && <label>Quality: {quality}%<input type="range" min="10" max="100" value={quality} onChange={(e) => setQuality(Number(e.target.value))} /></label>}</div>
     <ActionButton onClick={resize}>Resize image</ActionButton></>}
