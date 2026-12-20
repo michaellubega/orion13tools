@@ -5,7 +5,7 @@ import ImageCompressor from "@/components/image-compressor";
 export const metadata: Metadata = {
   title: "Free Image Compressor",
   description: "Compress JPG, PNG and WebP images in your browser. Adjust quality, compare file sizes and download the smaller image. No sign-up required.",
-  alternates: { canonical: "/tools/image-compressor" },
+  alternates: { canonical: "https://orion13.us/tools/tools/image-compressor/" },
 };
 
 export default function ImageCompressorPage() {
