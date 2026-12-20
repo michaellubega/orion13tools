@@ -1,3 +1,3 @@
 import type { Metadata } from "next"; import Link from "next/link"; import { WordCounter } from "@/components/utility-tools";
-export const metadata: Metadata = { title: "Free Online Word Counter", description: "Count words, characters, sentences and paragraphs in your text.", alternates: { canonical: "https://orion13.us/tools/tools/word-counter/" } };
+export const metadata: Metadata = { title: "Free Online Word Counter", description: "Count words, characters, sentences and paragraphs in your text.", alternates: { canonical: "https://orion13.us/tools/word-counter/" } };
 export default function Page(){return <div className="page-content tool-page"><Link className="back-link" href="/tools">← All tools</Link><header className="tool-page-heading"><span className="eyebrow">TEXT TOOLS</span><h1>Word Counter</h1><p>Count words, characters, sentences and paragraphs as you type.</p></header><WordCounter /></div>}
