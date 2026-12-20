@@ -32,7 +32,7 @@ export default function ToolFinder() {
       </label>
       <div className="tool-grid">
         {filtered.map((tool, index) => (
-          <Link className="tool-card" href={`/tools/${tool.slug}`} key={tool.slug}>
+          <Link className="tool-card" href={`/${tool.slug}`} key={tool.slug}>
             <div className="tool-card-top">
               <span className="tool-symbol" aria-hidden="true">{["◈", "▤", "⇩", "▧", "⌗", "T", "{ }", "↔", "◷", "%"][index % 10]}</span>
               {tool.tag ? <span className="tool-tag">{tool.tag}</span> : null}
