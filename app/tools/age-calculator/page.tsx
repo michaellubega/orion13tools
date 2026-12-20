@@ -1,3 +1,3 @@
 import type { Metadata } from "next"; import Link from "next/link"; import { AgeCalculator } from "@/components/utility-tools";
-export const metadata: Metadata = { title: "Free Age Calculator", description: "Calculate your exact age in years, months and days.", alternates: { canonical: "/tools/age-calculator" } };
+export const metadata: Metadata = { title: "Free Age Calculator", description: "Calculate your exact age in years, months and days.", alternates: { canonical: "https://orion13.us/tools/tools/age-calculator/" } };
 export default function Page(){return <div className="page-content tool-page"><Link className="back-link" href="/tools">← All tools</Link><header className="tool-page-heading"><span className="eyebrow">CALCULATORS</span><h1>Age Calculator</h1><p>Calculate your age in years, months and days on any date.</p></header><AgeCalculator /></div>}
