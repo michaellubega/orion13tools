@@ -1,3 +1,3 @@
 import type { Metadata } from "next"; import Link from "next/link"; import { JsonFormatter } from "@/components/utility-tools";
-export const metadata: Metadata = { title: "Free JSON Formatter and Validator", description: "Format, validate and minify JSON in your browser.", alternates: { canonical: "https://orion13.us/tools/tools/json-formatter/" } };
+export const metadata: Metadata = { title: "Free JSON Formatter and Validator", description: "Format, validate and minify JSON in your browser.", alternates: { canonical: "https://orion13.us/tools/json-formatter/" } };
 export default function Page(){return <div className="page-content tool-page"><Link className="back-link" href="/tools">← All tools</Link><header className="tool-page-heading"><span className="eyebrow">DEVELOPER TOOLS</span><h1>JSON Formatter</h1><p>Format, validate and minify JSON with clear error feedback. Your data stays in your browser.</p></header><JsonFormatter /></div>}
