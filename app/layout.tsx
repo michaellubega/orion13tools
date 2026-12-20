@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   description:
     "Simple, free online tools for everyday tasks. Compress images, work with PDFs, generate QR codes and use practical text and developer utilities.",
   applicationName: "Orion13 Tools",
+  alternates: { canonical: "https://orion13.us/tools/" },
   openGraph: {
     type: "website",
     siteName: "Orion13 Tools",
