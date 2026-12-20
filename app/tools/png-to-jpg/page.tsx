@@ -1,3 +1,3 @@
 import type { Metadata } from "next";import Link from "next/link";import { ImageFormatConverter } from "@/components/remaining-tools";
-export const metadata:Metadata={title:"Convert PNG to JPG Online for Free",description:"Convert PNG images to JPG in your browser. Transparent areas are filled with white.",alternates:{canonical: "https://orion13.us/tools/tools/png-to-jpg/"}};
+export const metadata:Metadata={title:"Convert PNG to JPG Online for Free",description:"Convert PNG images to JPG in your browser. Transparent areas are filled with white.",alternates:{canonical: "https://orion13.us/tools/png-to-jpg/"}};
 export default function Page(){return <div className="page-content tool-page"><Link className="back-link" href="/tools">← All tools</Link><header className="tool-page-heading"><span className="eyebrow">IMAGE TOOLS</span><h1>PNG to JPG</h1><p>Convert a PNG image to JPEG format on your device.</p></header><ImageFormatConverter mode="png-to-jpg"/></div>}
