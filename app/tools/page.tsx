@@ -4,14 +4,14 @@ import { tools } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "All tools",
-  description: "Browse the free online utilities planned for Orion13 Tools.",
-  alternates: { canonical: "/tools" },
+  description: "Browse 20 free online tools for PDFs, images, text, calculations, design and developer tasks.",
+  alternates: { canonical: "https://orion13.us/tools/tools/" },
 };
 
 export default function ToolsPage() {
   return (
     <div className="page-content listing-page">
-      <div className="page-intro"><span className="eyebrow">THE TOOLBOX</span><h1>All tools</h1><p>Our collection is taking shape. Tools are marked clearly while they’re being built.</p></div>
+      <div className="page-intro"><span className="eyebrow">THE TOOLBOX</span><h1>All tools</h1><p>Explore the free tools available now. Choose a tool to get started.</p></div>
       <div className="listing-grid">
         {tools.map((tool) => (
           <Link className="tool-card" href={`/tools/${tool.slug}`} key={tool.slug}>
