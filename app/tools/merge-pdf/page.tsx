@@ -5,7 +5,7 @@ import MergePdf from "@/components/merge-pdf";
 export const metadata: Metadata = {
   title: "Merge PDF Files Online for Free",
   description: "Combine multiple PDF files into one document in your browser. Arrange files, remove pages by source document order and download the merged PDF. No sign-up required.",
-  alternates: { canonical: "https://orion13.us/tools/tools/merge-pdf/" },
+  alternates: { canonical: "https://orion13.us/tools/merge-pdf/" },
 };
 
 export default function MergePdfPage() {
