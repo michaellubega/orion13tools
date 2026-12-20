@@ -1,3 +1,3 @@
 import type { Metadata } from "next"; import Link from "next/link"; import { QrCodeGenerator } from "@/components/utility-tools";
-export const metadata: Metadata = { title: "Free QR Code Generator", description: "Generate and download QR codes for websites and text.", alternates: { canonical: "https://orion13.us/tools/tools/qr-code-generator/" } };
+export const metadata: Metadata = { title: "Free QR Code Generator", description: "Generate and download QR codes for websites and text.", alternates: { canonical: "https://orion13.us/tools/qr-code-generator/" } };
 export default function Page(){return <div className="page-content tool-page"><Link className="back-link" href="/tools">← All tools</Link><header className="tool-page-heading"><span className="eyebrow">EVERYDAY TOOLS</span><h1>QR Code Generator</h1><p>Create a downloadable QR code for a website link or text.</p></header><QrCodeGenerator /></div>}
