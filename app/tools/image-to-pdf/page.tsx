@@ -5,7 +5,7 @@ import ImageToPdf from "@/components/image-to-pdf";
 export const metadata: Metadata = {
   title: "Convert JPG and PNG Images to PDF Online for Free",
   description: "Convert one or more JPG or PNG images into a PDF. Arrange pages, choose A4, Letter or image-fit sizing, and download privately in your browser.",
-  alternates: { canonical: "/tools/image-to-pdf" },
+  alternates: { canonical: "https://orion13.us/tools/tools/image-to-pdf/" },
 };
 
 export default function ImageToPdfPage() {
