@@ -1,3 +1,3 @@
 import type { Metadata } from "next";import Link from "next/link";import { CaseConverter } from "@/components/remaining-tools";
-export const metadata:Metadata={title:"Text Case Converter",description:"Convert text to uppercase, lowercase, title case, sentence case and alternating case.",alternates:{canonical:"/tools/case-converter"}};
+export const metadata:Metadata={title:"Text Case Converter",description:"Convert text to uppercase, lowercase, title case, sentence case and alternating case.",alternates:{canonical: "https://orion13.us/tools/tools/case-converter/"}};
 export default function Page(){return <div className="page-content tool-page"><Link className="back-link" href="/tools">← All tools</Link><header className="tool-page-heading"><span className="eyebrow">TEXT TOOLS</span><h1>Text Case Converter</h1><p>Change text to uppercase, lowercase, title case, sentence case or alternating case.</p></header><CaseConverter/></div>}
