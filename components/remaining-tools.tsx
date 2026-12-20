@@ -55,12 +55,36 @@ export function DateCalculator(){
 }
 
 export function ColorPicker(){
- const [color,setColor]=useState("#2563eb");const r=parseInt(color.slice(1,3),16),g=parseInt(color.slice(3,5),16),b=parseInt(color.slice(5,7),16),rr=r/255,gg=g/255,bb=b/255,max=Math.max(rr,gg,bb),min=Math.min(rr,gg,bb),delta=max-min;let h=0;
- if(delta){if(max===rr)h=60*(((gg-bb)/delta)%6);else if(max===gg)h=60*((bb-rr)/delta+2);else h=60*((rr-gg)/delta+4)}
- const l=(max+min)/2,s=delta?delta/(1-Math.abs(2*l-1)):0,values={HEX:color.toUpperCase(),RGB:`rgb(${r}, ${g}, ${b})`,HSL:`hsl(${Math.round((h+360)%360)}, ${Math.round(s*100)}%, ${Math.round(l*100)}%)`};
- return <Panel><label className="utility-label" htmlFor="color-input">Choose a colour</label><div className="color-picker-row"><input id="color-input" type="color" value={color} onChange={e=>setColor(e.target.value)}/><input aria-label="Hex colour" value={color} onChange={e=>{if(/^#[0-9a-fA-F]{6}$/.test(e.target.value))setColor(e.target.value)}}/></div><div className="color-preview" style={{backgroundColor:color}}/><div className="utility-output">{Object.entries(values).map(([k,v])=><div className="pdf-list-heading" key={k}><strong>{k}</strong><code>{v}</code><button className="text-button" type="button" onClick={()=>void navigator.clipboard.writeText(v)}>Copy</button></div>)}</div><p className="privacy-note">Pick a colour and copy its HEX, RGB or HSL value.</p></Panel>
+ const [color,setColor]=useState("#2563EB"),[hexInput,setHexInput]=useState("#2563EB"),[copied,setCopied]=useState(""),[notice,setNotice]=useState("");
+ const presets=["#EF4444","#F97316","#F59E0B","#EAB308","#84CC16","#22C55E","#10B981","#14B8A6","#06B6D4","#0EA5E9","#3B82F6","#6366F1","#8B5CF6","#A855F7","#D946EF","#EC4899","#F43F5E","#64748B","#0F172A","#FFFFFF"];
+ const r=parseInt(color.slice(1,3),16),g=parseInt(color.slice(3,5),16),b=parseInt(color.slice(5,7),16);
+ const rr=r/255,gg=g/255,bb=b/255,max=Math.max(rr,gg,bb),min=Math.min(rr,gg,bb),delta=max-min;
+ let h=0;if(delta){if(max===rr)h=60*(((gg-bb)/delta)%6);else if(max===gg)h=60*((bb-rr)/delta+2);else h=60*((rr-gg)/delta+4)}
+ const l=(max+min)/2,s=delta?delta/(1-Math.abs(2*l-1)):0;
+ const hsl={h:Math.round((h+360)%360),s:Math.round(s*100),l:Math.round(l*100)};
+ const values=[["HEX",color.toUpperCase()],["RGB",`rgb(${r}, ${g}, ${b})`],["HSL",`hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`],["CSS variable",`--brand-color: ${color.toUpperCase()};`]];
+ const luminance=(v:number)=>{const c=v/255;return c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)};
+ const lum=.2126*luminance(r)+.7152*luminance(g)+.0722*luminance(b);
+ const contrast=(a:number,bb:number)=>{const hi=Math.max(a,bb),lo=Math.min(a,bb);return (hi+.05)/(lo+.05)};
+ const black=contrast(lum,0),white=contrast(lum,1),best=black>=white?"#000000":"#FFFFFF",bestRatio=Math.max(black,white);
+ function setHex(value:string){if(/^#[0-9a-fA-F]{6}$/.test(value)){const next=value.toUpperCase();setColor(next);setHexInput(next);setNotice("")}else{setHexInput(value)}}
+ function setRgb(channel:"r"|"g"|"b",value:string){const n=Math.max(0,Math.min(255,Number(value)||0));const parts=[r,g,b];parts[channel==="r"?0:channel==="g"?1:2]=n;const next="#"+parts.map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase();setColor(next);setHexInput(next)}
+ async function copy(value:string,label:string){try{await navigator.clipboard.writeText(value);setCopied(label);setNotice(`${label} copied to clipboard.`);window.setTimeout(()=>setCopied(""),1800)}catch{setNotice("Clipboard access was blocked. Select the value and copy it manually.")}}
+ function random(){const bytes=new Uint8Array(3);crypto.getRandomValues(bytes);const next="#"+[...bytes].map(x=>x.toString(16).padStart(2,"0")).join("").toUpperCase();setColor(next);setHexInput(next);setNotice("Random colour generated.")}
+ return <Panel><div className="color-tool">
+  <div className="color-tool-heading"><div><span className="color-eyebrow">COLOUR STUDIO</span><h3>Explore and fine-tune a colour</h3><p>Pick a shade, adjust its values and copy ready-to-use formats.</p></div><button type="button" className="secondary-button" onClick={random}>Random colour</button></div>
+  <div className="color-main-grid"><div className="color-picker-stage"><div className="color-preview-large" style={{backgroundColor:color}}><span>{color}</span></div><label className="color-native-picker"><span>Colour picker</span><input aria-label="Visual colour picker" type="color" value={color} onChange={e=>{setColor(e.target.value.toUpperCase());setHexInput(e.target.value.toUpperCase())}}/></label></div>
+  <div className="color-controls"><label className="utility-label" htmlFor="color-hex">HEX value</label><div className="color-hex-row"><input id="color-hex" value={hexInput} maxLength={7} spellCheck={false} onChange={e=>setHex(value=>{const v=e.target.value.toUpperCase();setHexInput(v);if(/^#[0-9A-F]{6}$/.test(v))setColor(v);return v})} onBlur={()=>setHex(color)}/><button type="button" className="secondary-button" onClick={()=>setHex(color)}>Reset</button></div>
+  <div className="color-rgb-fields"><label>Red<input aria-label="Red channel" type="number" min="0" max="255" value={r} onChange={e=>setRgb("r",e.target.value)}/></label><label>Green<input aria-label="Green channel" type="number" min="0" max="255" value={g} onChange={e=>setRgb("g",e.target.value)}/></label><label>Blue<input aria-label="Blue channel" type="number" min="0" max="255" value={b} onChange={e=>setRgb("b",e.target.value)}/></label></div>
+  <div className="color-hsl-readout"><span>HSL</span><strong>{hsl.h}°</strong><strong>{hsl.s}%</strong><strong>{hsl.l}%</strong></div>
+  </div></div>
+  <div className="color-section"><div className="color-section-title"><strong>Preset palette</strong><span>Tap a swatch to use it</span></div><div className="color-swatches">{presets.map(p=><button key={p} type="button" aria-label={`Choose ${p}`} title={p} className={p===color?"selected":""} style={{backgroundColor:p}} onClick={()=>{setColor(p);setHexInput(p)}}/>)}</div></div>
+  <div className="color-section"><div className="color-section-title"><strong>Colour formats</strong><span>Copy a value for your project</span></div><div className="color-format-list">{values.map(([label,value])=><div className="color-format-row" key={label}><span>{label}</span><code>{value}</code><button type="button" className="text-button" onClick={()=>void copy(value,label)}>{copied===label?"Copied":"Copy"}</button></div>)}</div></div>
+  <div className="color-contrast-card"><div><strong>Accessibility contrast</strong><p>Check this colour against black and white text.</p></div><div className="color-contrast-previews"><div style={{backgroundColor:color,color:"#000"}}>Black text <strong>{black.toFixed(2)}:1</strong></div><div style={{backgroundColor:color,color:"#fff"}}>White text <strong>{white.toFixed(2)}:1</strong></div></div><div className="color-best-contrast" style={{backgroundColor:color,color:best}}><span>Recommended text colour</span><strong>{best} · {bestRatio.toFixed(2)}:1</strong><small>{bestRatio>=7?"AAA for normal text":bestRatio>=4.5?"AA for normal text":bestRatio>=3?"AA for large text only":"Does not meet WCAG AA for large text"}</small></div></div>
+  {notice&&<p className="color-notice" role="status">{notice}</p>}
+  <p className="privacy-note">Everything runs in your browser. Contrast ratios use the WCAG relative-luminance formula.</p>
+ </div></Panel>
 }
-
 export function FaviconGenerator(){
  const [text,setText]=useState("O"),[color,setColor]=useState("#2563eb"),[background,setBackground]=useState("#ffffff");
  function download(size:number){const canvas=document.createElement("canvas");canvas.width=size;canvas.height=size;const ctx=canvas.getContext("2d");if(!ctx)return;ctx.fillStyle=background;ctx.fillRect(0,0,size,size);ctx.fillStyle=color;ctx.font=`700 ${Math.floor(size*.68)}px Arial,sans-serif`;ctx.textAlign="center";ctx.textBaseline="middle";ctx.fillText([...text].slice(0,2).join("").toUpperCase(),size/2,size/2+size*.04,size*.85);canvas.toBlob(blob=>{if(!blob)return;const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=`favicon-${size}x${size}.png`;a.click();window.setTimeout(()=>URL.revokeObjectURL(url),1000)},"image/png")}
