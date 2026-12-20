@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import SiteHeader from "@/components/site-header";
 import SiteFooter from "@/components/site-footer";
+import Script from "next/script";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://orion13.us"),
@@ -25,7 +26,20 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
+      <head>
+        <meta name="monetag" content="e153973360dda251aa578d987f7592d5" />
+      </head>
       <body>
+        <Script
+          id="adsense-loader"
+          async
+          src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1484637934446516"
+          crossOrigin="anonymous"
+          strategy="afterInteractive"
+        />
+        <Script id="monetag-vignette" strategy="afterInteractive">
+          {`(function(s){s.dataset.zone='12528550',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))}`
+        </Script>
         <SiteHeader />
         <main>{children}</main>
         <SiteFooter />
