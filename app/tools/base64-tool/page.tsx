@@ -1,0 +1,3 @@
+import type { Metadata } from "next";import Link from "next/link";import { Base64Tool } from "@/components/remaining-tools";
+export const metadata:Metadata={title:"Base64 Encoder and Decoder",description:"Encode and decode Unicode text to and from Base64 locally in your browser.",alternates:{canonical:"/tools/base64-tool"}};
+export default function Page(){return <div className="page-content tool-page"><Link className="back-link" href="/tools">← All tools</Link><header className="tool-page-heading"><span className="eyebrow">DEVELOPER TOOLS</span><h1>Base64 Encoder / Decoder</h1><p>Convert text to Base64 or decode Base64 back into readable Unicode text.</p></header><Base64Tool/></div>}

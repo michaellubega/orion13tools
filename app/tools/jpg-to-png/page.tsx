@@ -1,0 +1,3 @@
+import type { Metadata } from "next";import Link from "next/link";import { ImageFormatConverter } from "@/components/remaining-tools";
+export const metadata:Metadata={title:"Convert JPG to PNG Online for Free",description:"Convert JPG images to PNG in your browser without uploading files.",alternates:{canonical:"/tools/jpg-to-png"}};
+export default function Page(){return <div className="page-content tool-page"><Link className="back-link" href="/tools">← All tools</Link><header className="tool-page-heading"><span className="eyebrow">IMAGE TOOLS</span><h1>JPG to PNG</h1><p>Convert a JPEG image to PNG format on your device.</p></header><ImageFormatConverter mode="jpg-to-png"/></div>}

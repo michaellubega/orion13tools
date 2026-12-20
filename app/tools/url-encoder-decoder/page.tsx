@@ -1,0 +1,3 @@
+import type { Metadata } from "next";import Link from "next/link";import { UrlEncoder } from "@/components/remaining-tools";
+export const metadata:Metadata={title:"URL Encoder and Decoder",description:"Encode or decode URL components in your browser.",alternates:{canonical:"/tools/url-encoder-decoder"}};
+export default function Page(){return <div className="page-content tool-page"><Link className="back-link" href="/tools">← All tools</Link><header className="tool-page-heading"><span className="eyebrow">DEVELOPER TOOLS</span><h1>URL Encoder / Decoder</h1><p>Encode special characters for a URL component or decode percent-encoded text.</p></header><UrlEncoder/></div>}
