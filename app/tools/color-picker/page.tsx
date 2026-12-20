@@ -1,3 +1,3 @@
 import type { Metadata } from "next";import Link from "next/link";import { ColorPicker } from "@/components/remaining-tools";
-export const metadata:Metadata={title:"Color Picker and Converter",description:"Pick a colour and copy its HEX, RGB and HSL values.",alternates:{canonical:"/tools/color-picker"}};
+export const metadata:Metadata={title:"Color Picker and Converter",description:"Pick a colour and copy its HEX, RGB and HSL values.",alternates:{canonical: "https://orion13.us/tools/tools/color-picker/"}};
 export default function Page(){return <div className="page-content tool-page"><Link className="back-link" href="/tools">← All tools</Link><header className="tool-page-heading"><span className="eyebrow">DESIGN TOOLS</span><h1>Color Picker</h1><p>Choose a colour and get its HEX, RGB and HSL values instantly.</p></header><ColorPicker/></div>}
