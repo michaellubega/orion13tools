@@ -1,3 +1,3 @@
 import type { Metadata } from "next";import Link from "next/link";import { DateCalculator } from "@/components/remaining-tools";
-export const metadata:Metadata={title:"Date Calculator",description:"Calculate days between dates and add or subtract days, weeks, months or years.",alternates:{canonical:"/tools/date-calculator"}};
+export const metadata:Metadata={title:"Date Calculator",description:"Calculate days between dates and add or subtract days, weeks, months or years.",alternates:{canonical: "https://orion13.us/tools/tools/date-calculator/"}};
 export default function Page(){return <div className="page-content tool-page"><Link className="back-link" href="/tools">← All tools</Link><header className="tool-page-heading"><span className="eyebrow">CALCULATORS</span><h1>Date Calculator</h1><p>Find the number of days between dates or calculate a future or past date.</p></header><DateCalculator/></div>}
