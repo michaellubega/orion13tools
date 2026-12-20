@@ -5,7 +5,7 @@ import CompressPdf from "@/components/compress-pdf";
 export const metadata: Metadata = {
   title: "Optimise PDF Online for Free",
   description: "Try a private, browser-based PDF optimisation pass. Compare the original and output sizes and download the result without uploading your file.",
-  alternates: { canonical: "/tools/compress-pdf" },
+  alternates: { canonical: "https://orion13.us/tools/tools/compress-pdf/" },
 };
 
 export default function CompressPdfPage() {
