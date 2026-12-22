@@ -5,7 +5,7 @@ import { tools } from "@/lib/catalog";
 export const metadata: Metadata = {
   title: "All tools",
   description: "Browse 20 free online tools for PDFs, images, text, calculations, design and developer tasks.",
-  alternates: { canonical: "https://orion13.us/tools/tools/" },
+  alternates: { canonical: "https://orion13.us/tools/" },
 };
 
 export default function ToolsPage() {
