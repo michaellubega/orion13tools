@@ -11,7 +11,7 @@ export default function SiteHeader() {
         <nav className="main-nav" aria-label="Main navigation">
           <a href="/services/">Services</a>
           <a href="/projects/">Projects</a>
-          <Link href="/tools/">Free tools</Link>
+          <Link href="/">Free tools</Link><Link href="/tools/">All tools</Link>
           <a href="/#about">About</a>
           <a href="/#faqs">FAQs</a>
         </nav>
