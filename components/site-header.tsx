@@ -43,7 +43,7 @@ export default function SiteHeader() {
           <span className="brand-mark" aria-hidden="true" />
           <span className="brand-name">Orion13 Technologies</span><span className="brand-region">UG · EA</span>
         </Link>
-        <nav className={`main-nav ${menuOpen ? "open" : ""}`} aria-label="Primary navigation">
+        <nav id="main-nav" className={`main-nav ${menuOpen ? "open" : ""}`} aria-label="Primary navigation">
           {menus.map((menu) => (
             <div className={`main-nav-item ${active === menu.label ? "is-submenu-open" : ""}`} key={menu.label}>
               <Link href={menu.href} aria-haspopup="true" aria-expanded={active === menu.label}
@@ -62,7 +62,7 @@ export default function SiteHeader() {
         </nav>
         <Link className="header-cta" href="/#quote">Request a quote <span aria-hidden="true">↗</span></Link>
         <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close navigation" : "Open navigation"}
-          aria-expanded={menuOpen} aria-controls="unused-main-nav" onClick={() => { setMenuOpen(!menuOpen); setActive(null); }}>
+          aria-expanded={menuOpen} aria-controls="main-nav" onClick={() => { setMenuOpen(!menuOpen); setActive(null); }}>
           {menuOpen ? "×" : "☰"}
         </button>
       </div>
